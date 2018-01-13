@@ -1,3 +1,5 @@
+# API仕様
+
 # 共通すること
 ## エラー
     Content-Type: application/json
@@ -111,7 +113,7 @@
           "output": "出力例"
         }
       ],
-      "timeLimit": 1145141919,
+      "timeLimit": 1000000000,
       "memoryLimit": 256,
       "judgeType": 0,
       "judgeSourceCode": ""
@@ -150,7 +152,7 @@
           "output": "出力例"
         }
       ],
-      "timeLimit": 1145141919,
+      "timeLimit": 1000000000,
       "memoryLimit": 256,
       "judgeType": 0,
       "judgeSourceCode": "",
@@ -186,7 +188,7 @@
           "output": "出力例"
         }
       ],
-      "timeLimit": 1145141919,
+      "timeLimit": 1000000000,
       "memoryLimit": 256,
       "judgeType": 0,
       "judgeSourceCode": "",
@@ -213,7 +215,7 @@
           "output": "出力例"
         }
       ],
-      "timeLimit": 1145141919,
+      "timeLimit": 1000000000,
       "memoryLimit": 256,
       "judgeType": 0,
       "judgeSourceCode": ""
@@ -225,8 +227,8 @@
     Content-Type: application/json
     {
       "id": 810,
-      "createdAt": "2014-08-25T00:00:00+09:00",
-      "updatedAt": "2014-08-25T00:00:00+09:00",
+      "createdAt": "2018-01-06T20:32:38+09:00",
+      "updatedAt": "2018-01-06T20:32:38+09:00",
       "writer": {
         "name": "hoge",
         "displayName": "ほげ",
@@ -243,7 +245,16 @@
           "output": "出力例"
         }
       ],
-      "timeLimit": 1145141919,
+      "caseSets":[
+        {
+          "id": 1,
+          "createdAt": "2018-01-06T20:32:38+09:00",
+          "updatedAt": "2018-01-06T20:32:38+09:00",
+          "problemID": 1,
+          "point": 0
+        }
+      ],
+      "timeLimit": 1000000000,
       "memoryLimit": 256,
       "judgeType": 0,
       "judgeSourceCode": "",
@@ -264,7 +275,8 @@
 
 クエリパラメーター
 
-- `minID`: デフォルトは0。minID <= idであるような問題を取得する
+- `minID`: デフォルトは0。idがminID <= idであるような問題を取得する
+- `maxID`: idが id <= maxIDであるような問題を取得する。0にすると無視される。デフォルトは0。
 - `count`: 最大でcount個の問題を取得する。0にすると無制限。デフォルトは0。 
 
 **レスポンス**
@@ -274,8 +286,8 @@
     [
       {
         "id": 810,
-        "createdAt": "2014-08-25T00:00:00+09:00",
-        "updatedAt": "2014-08-25T00:00:00+09:00",
+        "createdAt": "2018-01-06T20:32:38+09:00",
+        "updatedAt": "2018-01-06T20:32:38+09:00",
         "writer": {
           "name": "hoge",
           "displayName": "ほげ",
@@ -292,6 +304,15 @@
             "output": "出力例"
           }
         ],
+        "caseSets":[
+          {
+            "id": 1,
+            "createdAt": "2018-01-06T20:32:38+09:00",
+            "updatedAt": "2018-01-06T20:32:38+09:00",
+            "problemID": 1,
+            "point": 0
+          }
+        ],
         "timeLimit": 1145141919,
         "memoryLimit": 256,
         "judgeType": 0,
@@ -299,7 +320,64 @@
         "contestID": 0
       }
     ]
+## テストケースをアップロード
 
+テストケースをzipファイルでアップロードする。
+各ケースファイルの名前は`input[セット番号]-[ケース番号].txt` `output[セット番号]-[ケース番号].txt`のようにする。
+**ディレクトリ構造とファイル名の例**
 
+    /
+    ├── input1-1.txt
+    ├── input1-2.txt
+    ├── input2-1.txt
+    ├── input2-2.txt
+    ├── input2-3.txt
+    ├── output1-1.txt
+    ├── output1-2.txt
+    ├── output2-1.txt
+    ├── output2-2.txt
+    └── coutput2-3.txt
+
+**リクエスト**
+
+    POST /problems/:id/cases/upload
+    Content-Type: application/zip
+
+**レスポンス**
+
+    200 OK
+    Content-Type: application/json
+    [
+      {
+        "id": 5,
+        "createdAt": "2018-01-13T14:36:24+09:00",
+        "updatedAt": "2018-01-13T14:36:24+09:00",
+        "problemID": 1,
+        "point": 0
+      },
+      {
+        "id": 6,
+        "createdAt": "2018-01-13T14:36:24+09:00",
+        "updatedAt": "2018-01-13T14:36:24+09:00",
+        "problemID": 1,
+        "point": 0
+      }
+    ]
+## 点数の設定
+
+点数はセットごとに設定する。点数は0以上である必要がある。
+**リクエスト**
+
+    PUT /problems/:id/cases
+    Content-Type: application/json
+    [
+      10,
+      10,
+      80
+    ]
+
+**レスポンス**
+
+    204 No Content
 # コンテスト
 
