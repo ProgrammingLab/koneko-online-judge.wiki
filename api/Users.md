@@ -1,8 +1,7 @@
-# ユーザー
-## 🔒取得(自分)
+# 🔒取得(自分)
     GET /user
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -16,10 +15,10 @@
 
 `authority`が`0`のとき一般ユーザー、`1`のときはadmin
 
-## 指定したユーザーを取得
+# 指定したユーザーを取得
     GET /users/(name)
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -31,10 +30,10 @@
     }
 
 
-## すべてのユーザーを取得
+# すべてのユーザーを取得
     GET /users
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -52,14 +51,14 @@
         "authority": 0
       }
     ]
-## パスワードリセットメールを送信する
+# パスワードリセットメールを送信する
 
 指定されたメールアドレスにパスワードリセット用のリンクが送られる。
 `https://example.com/#/password_reset/:token`
 みたいな感じ。  
 例)
 `https://example.com/#/password_reset/2NtCy566TteESCFzyNlSpPYgxlu2q5vgWYXOdeoiJZTuxhqP`
-### リクエスト
+## リクエスト
 
     POST /password_reset
     Content-Type: application/json
@@ -67,22 +66,22 @@
       "email": "hoge@example.com"
     }
 
-### レスポンス
+## レスポンス
 
     204 No Content
-## パスワードリセットトークンを検証する
+# パスワードリセットトークンを検証する
 
 トークンが有効か検証する。
-### リクエスト
+## リクエスト
 
     GET /password_reset/:token
 
-### レスポンス
+## レスポンス
 
     204 No Content
-## パスワードをリセットする
+# パスワードをリセットする
 
-### リクエスト
+## リクエスト
 
     POST /password_reset/:token
     Content-Type: application/json
@@ -90,6 +89,6 @@
       "password": "new_password"
     }
 
-### レスポンス
+## レスポンス
 
     204 No Content

@@ -1,6 +1,5 @@
-# セッション
-## ログイン
-### リクエスト
+# ログイン
+## リクエスト
     POST /sessions/login
     Content-Type: application/json
     {
@@ -8,27 +7,27 @@
       "password": "hoge"
     }
 
-### レスポンス
+## レスポンス
 
     201 Created
     Content-Type: application/json
     {
       "token": "1234_BzrTPUtYrsY8FobzxM7ed5bo01zEA4jW"
     }
-## 🔒ログアウト
+# 🔒ログアウト
     DELETE /sessions/logout
     Authorization: Bearer (token)
 
-### レスポンス
+## レスポンス
 
     204 No Content
 # ~~新規ユーザー登録~~
 
 adminによってホワイトリストに追加されたメールアドレスを持つユーザー以外は、登録することができない。
 
-## 🔒 ~~ホワイトリストにメールアドレスを追加する~~
+# 🔒 ~~ホワイトリストにメールアドレスを追加する~~
 
-### リクエスト
+## リクエスト
 
     POST /whitelist
     Content-Type: application/json
@@ -38,7 +37,7 @@ adminによってホワイトリストに追加されたメールアドレスを
       }
     ]
 
-### レスポンス
+## レスポンス
 
     201 Created
     Content-Type: application/json
@@ -52,23 +51,23 @@ adminによってホワイトリストに追加されたメールアドレスを
         "email": "piyo@example.com"
       }
     ]
-## 🔒 ~~ホワイトリストからメールアドレスを削除する~~
+# 🔒 ~~ホワイトリストからメールアドレスを削除する~~
 
 `id`に指定したメールアドレスをホワイトリストから削除する
-### リクエスト
+## リクエスト
 
     DELETE /whitelist/:id
 
-### レスポンス
+## レスポンス
 
     204 No Content
-## 🔒 ~~ホワイトリストを取得する~~
+# 🔒 ~~ホワイトリストを取得する~~
 
-### リクエスト
+## リクエスト
 
     GET /whitelist
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -84,9 +83,9 @@ adminによってホワイトリストに追加されたメールアドレスを
     ]
 
 
-## ~~メール検証~~
+# ~~メール検証~~
 
-### リクエスト
+## リクエスト
 
     POST /verify
     Content-Type: application/json
@@ -94,6 +93,6 @@ adminによってホワイトリストに追加されたメールアドレスを
       "email": "hoge@example.com"
     }
 
-### レスポンス
+## レスポンス
 
     204 No Content

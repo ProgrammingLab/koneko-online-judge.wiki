@@ -1,11 +1,10 @@
-# 言語
-## 使用可能な言語の取得
+# 使用可能な言語の取得
 
-### リクエスト
+## リクエスト
 
     GET /languages
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json

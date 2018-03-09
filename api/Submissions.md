@@ -1,5 +1,4 @@
-# 提出
-## ジャッジのステータス
+# ジャッジのステータス
 | ステータス(のID) |                       | 説明                         |
 | ---------- | --------------------- | -------------------------- |
 | 0          | In Queue              |                            |
@@ -14,9 +13,9 @@
 | 9          | Output Limit Exceeded | 解答の出力が制限を超えた               |
 | 10         | Unknown Error         | ジャッジ中にエラーが発生した(バグか環境構築のミス) |
 
-## 🔒解答の提出
+# 🔒解答の提出
 
-### リクエスト
+## リクエスト
 
     POST /problems/:id/submissions
     Content-Type: application/json
@@ -25,7 +24,7 @@
       "sourceCode": "int main() {}"
     }
 
-### レスポンス
+## レスポンス
 
     201 Created
     Content-Type: application/json
@@ -118,20 +117,20 @@
         }
       ]
     }
-## (🔒)提出一覧を取得
+# (🔒)提出一覧を取得
 
 コンテストの問題の提出を取得するときは、認証が必要。
-### リクエスト
+## リクエスト
 
     GET /problems/:id/submissions
 
-#### クエリパラメーター
+### クエリパラメーター
 
 - `minID`: デフォルトは0。idがminID <= idであるような問題を取得する
 - `maxID`: idが id <= maxIDであるような問題を取得する。0にすると無視される。デフォルトは0。
 - `count`: 最大でcount個の問題を取得する。0にすると無制限。デフォルトは0。
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json

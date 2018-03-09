@@ -1,8 +1,7 @@
-# コンテスト
-## 🔒コンテストを作成
+# 🔒コンテストを作成
 
 `writers`に指定したユーザーとコンテストを作ったユーザーは、コンテストとコンテストの問題を編集できるようになる。自分は自動的に`writers`に追加される。
-### リクエスト
+## リクエスト
 
     POST /contests
     Content-Type: application/json
@@ -18,7 +17,7 @@
       ]
     }
 
-### レスポンス
+## レスポンス
 
     201 Created
     Content-Type: application/json
@@ -47,9 +46,9 @@
       "participants":[
       ]
     }
-## コンテストを取得
+# コンテストを取得
 
-### リクエスト
+## リクエスト
 
     GET /contests/:id
     200 OK
@@ -79,9 +78,9 @@
       "participants":[
       ]
     }
-## 🔒コンテストを更新
+# 🔒コンテストを更新
 
-### リクエスト
+## リクエスト
 
     PUT /contests/:id
     Content-Type: application/json
@@ -97,7 +96,7 @@
       ]
     }
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -126,13 +125,13 @@
       "participants":[
       ]
     }
-## 🔒コンテストに参加
+# 🔒コンテストに参加
 
-### リクエスト
+## リクエスト
 
     POST /contests/:id/enter
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -161,11 +160,11 @@
         }
       ]
     }
-## 🔒 コンテストに問題を追加
+# 🔒 コンテストに問題を追加
 
 コンテストのwriterはコンテストに問題を追加することができます。
 問題 - 問題を作成 も参照してください
-### リクエスト
+## リクエスト
 
     POST /contests/:contestID/problems/new
     Content-Type: application/json
@@ -187,7 +186,7 @@
       "judgeSourceCode": ""
     }
 
-### レスポンス
+## レスポンス
 
     201 Created
     Content-Type: application/json
@@ -218,13 +217,13 @@
       "judgeSourceCode": "",
       "contestID": 0
     }
-## 🔒 コンテストの問題を取得
+# 🔒 コンテストの問題を取得
 
-### リクエスト
+## リクエスト
 
     GET /contests/:contestID/problems
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -266,13 +265,13 @@
         "contestID": 1
       }
     ]
-## 🔒 ランキングを取得
+# 🔒 ランキングを取得
 
-### リクエスト
+## リクエスト
 
     GET /contests/:contestID/standings
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json

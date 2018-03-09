@@ -1,8 +1,7 @@
-# 問題
-## 🔒問題を作成
+# 🔒問題を作成
 
 コンテスト用ではない新しい問題を作成する。
-### リクエスト
+## リクエスト
 
     POST /problems/new
     Content-Type: application/json
@@ -30,7 +29,7 @@
 `timeLimit`の単位はナノ秒、`memoryLimit`の単位はMiB。
 時間制限は1秒以上60秒以下、メモリ制限は128MiB以上512MiB以下にする必要がある。
 `judgeSourceCode`はオプション(スペシャルジャッジを使うときに必要)。
-### JudgeType
+## JudgeType
 
 - `0`: 入力ファイルと出力ファイルを使う普通のジャッジ
 - `1`: 誤差許容(未実装)
@@ -38,7 +37,7 @@
 
 `judgeType`を`0`以外にした時は、`judgementConfig`が必要。
 `judgeSourceCode`は解の検証コード
-### 解の検証コード
+## 解の検証コード
 解の検証コードは次のよう実行される。
 `command (テストケースの入力ファルのパス) (テストケースの出力ファイルのパス) (提出コードの出力ファイルのパス) (提出コードのパス)`
 例)
@@ -55,7 +54,7 @@
 ケースセット内のすべてのテストケースでACすると、点数が得られる。このとき、検証コードが出力した点数の総和か、ケースセットに設定された点数かどちらか大きいほうが、得点となる。(普通にケースセットに設定した点数を使いたいときは、常に0を出力するなどすればいい)。どれか1つのテストケースでもAC以外になると、そのケースセットで得られる得点は0になる。
 検証コードのコンパイルに失敗したり、終了コードが`0`かつ不正な出力をしたときは、`Unknown Error` になる(多分)。
 
-### レスポンス
+## レスポンス
 
     201 Created
     Content-Type: application/json
@@ -104,14 +103,14 @@
 
 コンテスト用の問題ではないので、`contestID`は常に`0`。
 
-## (🔒)問題を取得
+# (🔒)問題を取得
 
 コンテストの問題は取得できないので、`contests/:contestID/problems/:id`を使う。
-### リクエスト
+## リクエスト
 
     GET /problems/:id
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -144,9 +143,9 @@
 
 `judgeSourceCode`は自分がwriterであったときにしか返されない
 
-## 🔒問題を更新
+# 🔒問題を更新
 
-### リクエスト
+## リクエスト
 
     PUT /problems/:id
     Content-Type: application/json
@@ -167,7 +166,7 @@
       "judgeType": 0
     }
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -206,26 +205,26 @@
       "judgeType": 0,
       "contestID": 0
     }
-## 🔒問題を削除
+# 🔒問題を削除
     DELETE /problems/:id
 
-### レスポンス
+## レスポンス
 
     204 No Content
-## (🔒)複数の問題を取得
+# (🔒)複数の問題を取得
 
 コンテスト用ではない問題を取得する
-### リクエスト
+## リクエスト
 
     GET /problems
 
-#### クエリパラメーター
+### クエリパラメーター
 
 - `minID`: デフォルトは0。idがminID <= idであるような問題を取得する
 - `maxID`: idが id <= maxIDであるような問題を取得する。0にすると無視される。デフォルトは0。
 - `count`: 最大でcount個の問題を取得する。0にすると無制限。デフォルトは0。
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -266,7 +265,7 @@
         "contestID": 0
       }
     ]
-## 🔒テストケースをアップロード
+# 🔒テストケースをアップロード
 
 テストケースをzipファイルでアップロードする。
 各ケースファイルの名前は`input[セット番号]-[ケース番号].txt` `output[セット番号]-[ケース番号].txt`のようにする。
@@ -284,12 +283,12 @@
     ├── output2-2.txt
     └── coutput2-3.txt
 
-### リクエスト
+## リクエスト
 
     POST /problems/:id/cases/upload
     Content-Type: application/zip
 
-### レスポンス
+## レスポンス
 
     200 OK
     Content-Type: application/json
@@ -309,10 +308,10 @@
         "point": 0
       }
     ]
-## 🔒点数の設定
+# 🔒点数の設定
 
 点数はセットごとに設定する。点数は0以上である必要がある。
-### リクエスト
+## リクエスト
 
     PUT /problems/:id/cases
     Content-Type: application/json
@@ -322,6 +321,6 @@
       80
     ]
 
-### レスポンス
+## レスポンス
 
     204 No Content
