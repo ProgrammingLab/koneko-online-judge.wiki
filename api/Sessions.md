@@ -1,3 +1,23 @@
+# 目次
+   * [ログイン](#ログイン)
+      * [リクエスト](#リクエスト)
+      * [レスポンス](#レスポンス)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji>ログアウト](#ログアウト)
+      * [レスポンス](#レスポンス-1)
+   * [<del>新規ユーザー登録</del>](#新規ユーザー登録)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> <del>ホワイトリストにメールアドレスを追加する</del>](#-ホワイトリストにメールアドレスを追加する)
+      * [リクエスト](#リクエスト-1)
+      * [レスポンス](#レスポンス-2)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> <del>ホワイトリストからメールアドレスを削除する</del>](#-ホワイトリストからメールアドレスを削除する)
+      * [リクエスト](#リクエスト-2)
+      * [レスポンス](#レスポンス-3)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> <del>ホワイトリストを取得する</del>](#-ホワイトリストを取得する)
+      * [リクエスト](#リクエスト-3)
+      * [レスポンス](#レスポンス-4)
+   * [<del>メール検証</del>](#メール検証)
+      * [リクエスト](#リクエスト-4)
+      * [レスポンス](#レスポンス-5)
+
 # ログイン
 ## リクエスト
     POST /sessions/login
