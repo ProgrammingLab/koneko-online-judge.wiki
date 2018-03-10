@@ -2,6 +2,7 @@
    * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji>問題を作成](#問題を作成)
       * [リクエスト](#リクエスト)
       * [JudgeType](#judgetype)
+      * [誤差の許容](#誤差の許容)
       * [解の検証コード](#解の検証コード)
       * [レスポンス](#レスポンス)
    * [(<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji>)問題を取得](#問題を取得)
@@ -57,11 +58,13 @@
 ## JudgeType
 
 - `0`: 入力ファイルと出力ファイルを使う普通のジャッジ
-- `1`: 誤差許容(未実装)
+- `1`: 誤差許容
 - `2`: スペシャルジャッジ。解が一つでない、特別な部分点の計算が必要な問題に使う。
 
 `judgeType`を`0`以外にした時は、`judgementConfig`が必要。
 `judgeSourceCode`は解の検証コード
+## 誤差許容ジャッジ
+誤差許容ジャッジの場合、提出された書`judgementConfig.difference`
 ## 解の検証コード
 解の検証コードは次のよう実行される。
 `command (テストケースの入力ファルのパス) (テストケースの出力ファイルのパス) (提出コードの出力ファイルのパス) (提出コードのパス)`
