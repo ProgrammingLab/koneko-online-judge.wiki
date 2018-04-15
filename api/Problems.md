@@ -23,6 +23,9 @@
    * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji>点数の設定](#点数の設定)
       * [リクエスト](#リクエスト-5)
       * [レスポンス](#レスポンス-6)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji>リジャッジ](#リジャッジ)
+      * [リクエスト](#リクエスト-6)
+      * [レスポンス](#レスポンス-7)
 
 # 🔒問題を作成
 

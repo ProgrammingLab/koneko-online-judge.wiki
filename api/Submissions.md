@@ -7,6 +7,9 @@
       * [リクエスト](#リクエスト-1)
          * [クエリパラメーター](#クエリパラメーター)
       * [レスポンス](#レスポンス-1)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji>リジャッジ](#リジャッジ)
+      * [リクエスト](#リクエスト-2)
+      * [レスポンス](#レスポンス-2)
 
 # ジャッジのステータス
 | ステータス(のID) |                       | 説明                         |
