@@ -352,3 +352,14 @@
 ## レスポンス
 
     204 No Content
+
+# 🔒リジャッジ
+
+問題に対するすべての提出をリジャッジする。
+## リクエスト
+
+    POST /problems/:id/rejudge
+
+## レスポンス
+
+    204 No Content

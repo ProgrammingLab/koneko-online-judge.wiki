@@ -234,3 +234,14 @@
         ]
       }
     ]
+
+# 🔒リジャッジ
+
+提出をリジャッジする。
+## リクエスト
+
+    POST /submissions/:id/rejudge
+
+## レスポンス
+
+    204 No Content
