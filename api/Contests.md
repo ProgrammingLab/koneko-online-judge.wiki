@@ -19,6 +19,9 @@
    * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> ランキングを取得](#-ランキングを取得)
       * [リクエスト](#リクエスト-6)
       * [レスポンス](#レスポンス-5)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> 各問題について、最新の自分の提出の状態を取得する。](#-各問題について最新の自分の提出の状態を取得する)
+      * [リクエスト](#リクエスト-7)
+      * [レスポンス](#レスポンス-6)
 
 # 🔒コンテストを作成
 
@@ -312,3 +315,27 @@
         "problemID": 2
       }]
     }]
+
+# 🔒 最新の自分の提出の状態を取得する
+コンテストの各問題について、最新の自分の提出の状態を取得する。
+ただし1度ACした問題については、常に `status` が `2` (AC)になる。提出した問題についてのみ状態が返されるので、コンテストで1度も提出していない時は空の配列が返される。
+
+## リクエスト
+```
+GET /contests/:contestID/statuses
+```
+
+## レスポンス
+```
+[
+  {
+    "contestID": 8,
+    "userID": 1,
+    "problemID": 11,
+    "createdAt": "2018-05-03T16:05:52+09:00",
+    "updatedAt": "2018-05-03T16:08:49+09:00",
+    "status": 5,
+    "point": 0
+  }
+]
+```
