@@ -19,7 +19,7 @@
    * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> ランキングを取得](#-ランキングを取得)
       * [リクエスト](#リクエスト-6)
       * [レスポンス](#レスポンス-5)
-   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> 各問題について、最新の自分の提出の状態を取得する。](#-各問題について最新の自分の提出の状態を取得する)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> 最新の自分の提出の状態を取得する。](#-最新の自分の提出の状態を取得する)
       * [リクエスト](#リクエスト-7)
       * [レスポンス](#レスポンス-6)
 
