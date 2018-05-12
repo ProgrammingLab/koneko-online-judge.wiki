@@ -19,9 +19,13 @@
    * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> ランキングを取得](#-ランキングを取得)
       * [リクエスト](#リクエスト-6)
       * [レスポンス](#レスポンス-5)
-   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> 最新の自分の提出の状態を取得する。](#-最新の自分の提出の状態を取得する)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> 提出一覧を取得](#-提出一覧を取得)
       * [リクエスト](#リクエスト-7)
+         * [クエリパラメーター](#クエリパラメーター)
       * [レスポンス](#レスポンス-6)
+   * [<g-emoji class="g-emoji" alias="lock" fallback-src="https://assets-cdn.github.com/images/icons/emoji/unicode/1f512.png">🔒</g-emoji> 最新の自分の提出の状態を取得する](#-最新の自分の提出の状態を取得する)
+      * [リクエスト](#リクエスト-8)
+      * [レスポンス](#レスポンス-7)
 
 # 🔒コンテストを作成
 
@@ -315,6 +319,76 @@
         "problemID": 2
       }]
     }]
+
+# 🔒 提出一覧を取得
+コンテストの問題への提出を取得する。
+提出時刻の昇順にソートされている。
+
+## リクエスト
+```
+GET /contests/:contestID/submissions
+```
+### クエリパラメーター
+クエリパラメーターの指定は任意。
+| パラメーター | デフォルト値 | 説明                      |
+| ---------- | ---------- | ------------------------- |
+| limit      | 25         | 1ページあたりの最大の件数。   |
+| page       | 1          | 取得するページ(0 < page)    |
+| userID     |            | ユーザーで提出を絞り込む      |
+| problemID  |            | 問題で提出を絞り込む         |
+
+## レスポンス
+`total`は`limit`と`page`条件にマッチした提出の件数。
+```
+{
+  "submissions":[
+    {
+      "id": 1,
+      "createdAt": "2018-05-12T13:04:14+09:00",
+      "updatedAt": "2018-05-12T13:04:19+09:00",
+      "userID": 1,
+      "user":{
+        "id": 1,
+        "name": "admin",
+        "displayName": "admin",
+        "authority": 1
+      },
+      "problemID": 1,
+      "problem":{
+        "id": 1,
+        "writerID": 1,
+        "writer":{"id": 0, "name": "", "displayName": "", "authority": 0},
+        "createdAt": "2018-05-10T08:45:28+09:00",
+        "updatedAt": "2018-05-10T16:38:06+09:00",
+        "title": "花見",
+        "body": "花見\n問題",
+        "inputFormat": "いんぷっと",
+        "outputFormat": "あうとぷっと",
+        "constraints": "**せいやく**",
+        "timeLimit": 2000000000,
+        "memoryLimit": 512,
+        "judgeType": 1,
+        "contestID": 1
+      },
+      "languageID": 1,
+      "language":{
+        "id": 1,
+        "displayName": "C++17 (GCC 7.2.0)",
+        "compileCommand": "g++ -w -lm -std=gnu++17 -O2 -o main.o main.cpp",
+        "execCommand": "./main.o"
+        },
+      "sourceCode": "#include <iostream>\nusing namespace std;\nint main() {while(1);}",
+      "point": 0,
+      "status": 10,
+      "errorLog": "",
+      "execTime": 0,
+      "memoryUsage": 0,
+      "codeBytes": 63
+    }
+  ],
+  "total": 16
+}
+```
 
 # 🔒 最新の自分の提出の状態を取得する
 コンテストの各問題について、最新の自分の提出の状態を取得する。
