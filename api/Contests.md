@@ -339,7 +339,7 @@ GET /contests/:contestID/submissions
 | problemID  |            | 1  | 問題のIDを指定して提出を絞り込む         |
 
 ## レスポンス
-`total`は`limit`と`page`以外の条件にマッチした提出の件数。
+`total`は`limit`と`page`を除いた条件にマッチした提出の件数。
 ```
 {
   "submissions":[
